@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>畫畫天地 - 我的學習星空</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+    <style>
+        /* 強制覆蓋 Canva 設定，確保填滿畫框 */
+        .canva-embed-wrapper {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        /* 針對 Canva 內部的 iframe 進行強制樣式重置 */
+        .canva-embed-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100% !important;
+            height: 100% !important;
+            border: none !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            border-radius: 0 !important;
+        }
+    </style>
+</head>
+<body class="subpage">
+
+    <nav class="top-nav">
+        <a href="index.html" class="back-btn">⬅ 回到星空首頁</a>
+        <h2>🎨 小小畫家展示牆</h2>
+    </nav>
+
+    <div class="main-container-subpage">
+        
+        <section class="gallery-frame-position">
+
+            <div class="canva-embed-wrapper">
+                <iframe loading="lazy" 
+                    src="https://www.canva.com/design/DAG6ViLfyRE/b4YAPhO7mcDDxUcHl1VKOQ/view?embed" 
+                    allowfullscreen="allowfullscreen" 
+                    allow="fullscreen">
+                </iframe>
+            </div>
+
+        </section>
+
+    </div>
+
+</body>
+</html>

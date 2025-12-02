@@ -1,0 +1,171 @@
+/* =========================================
+   全局基礎設定
+   ========================================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Ma Shan Zheng', cursive, sans-serif;
+    background-image: url('background.png');
+    background-size: cover; /* 讓背景鋪滿 */
+    background-position: center center;
+    background-attachment: fixed;
+    min-height: 100vh;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; /* 防止出現捲軸，保持畫面固定 */
+}
+
+/* =========================================
+   首頁專用樣式 (index.html) - 保持不變
+   ========================================= */
+.home-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 30px;
+    width: 100%;
+}
+
+.title-banner {
+    background-color: rgba(248, 241, 224, 0.9);
+    padding: 15px 60px;
+    border-radius: 40px 30px 15px 15px;
+    display: inline-block;
+    margin-bottom: 40px;
+    border: 4px solid #d4af37;
+    box-shadow: 0 8px 10px rgba(0,0,0,0.2);
+    transform: rotate(-0.5deg);
+}
+
+.title-banner h1 {
+    font-size: 3.5rem;
+    color: #2c5282;
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+    letter-spacing: 5px;
+    margin: 0;
+}
+
+.nav-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-bottom: 50px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 2;
+}
+
+.btn {
+    text-decoration: none;
+    font-size: 1.8rem;
+    color: #ffffff;
+    background-color: rgba(58, 88, 133, 0.9);
+    padding: 8px 40px;
+    border-radius: 12px;
+    border: 3px solid #d4af37;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    background-color: #d4af37;
+    color: #2c5282;
+    transform: translateY(-3px);
+}
+
+.content-frame-decoration {
+    display: flex;
+    justify-content: center;
+    padding-bottom: 50px;
+    width: 95%;
+    max-width: 1000px;
+}
+
+.content-frame {
+    border: 20px solid #704214;
+    border-radius: 4px;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.6), 0 10px 20px rgba(0,0,0,0.4);
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    position: relative;
+    overflow: hidden;
+    background-color: #ccc;
+}
+
+.frame-placeholder {
+    width: 100%;
+    height: 100%;
+    background-image: url('background.png');
+    background-position: center 65%;
+    background-size: 130%;
+    opacity: 0.85;
+}
+
+/* =========================================
+   分頁共用樣式
+   ========================================= */
+.subpage {
+    /* 這裡不需要特別設定，繼承 body 即可 */
+}
+
+.top-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 95%;
+    max-width: 1000px;
+    margin: 20px auto; /* 稍微拉開距離 */
+    background-color: rgba(43, 77, 121, 0.95);
+    padding: 15px 30px;
+    border-radius: 15px;
+    border: 2px solid #f6e05e;
+    color: white;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    position: relative;
+    z-index: 200;
+}
+
+.back-btn {
+    text-decoration: none;
+    color: #f6e05e;
+    font-size: 1.5rem;
+    transition: transform 0.3s;
+}
+.back-btn:hover {
+    transform: translateX(-5px);
+}
+
+.main-container-subpage {
+    width: 100%;
+    height: 100%;
+    position: absolute; /* 讓它覆蓋整個畫面 */
+    top: 0;
+    left: 0;
+    pointer-events: none; /* 讓點擊可以穿透到背景(如果有需要的話) */
+}
+
+/* =========================================
+   【畫框定位區】
+   ========================================= */
+
+.gallery-frame-position {
+    position: absolute;
+    z-index: 50;
+    pointer-events: auto; /* 恢復點擊功能，不然影片按不到 */
+    
+    /* ★ 這裡是最關鍵的定位數字 ★
+       您可以根據實際畫面微調這些百分比
+    */
+    top: 30%;      /* 距離頂部 */
+    left: 14%;     /* 距離左邊 */
+    width: 72%;    /* 寬度 */
+    height: 56%;   /* 高度 */
+    
+    background-color: #000; /* 影片載入前的黑色背景 */
+    box-shadow: inset 0 0 20px rgba(0,0,0,1); /* 內陰影，讓影片看起來更深邃 */
+}
